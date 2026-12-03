@@ -54,7 +54,7 @@ for (const range of ranges) {
         json(d) { body = d; },
       };
       await handler(req, res);
-      if (code === 200) {
+      if (code === 200 && Array.isArray(body.series) && body.series.length > 0) {
         writeFileSync(`${OUT}data-${range}-${chain}.json`, JSON.stringify(body));
         console.log(`ok data-${range}-${chain}.json asOf=${body.asOf} series=${body.series.length} feed=${body.feed.length}`);
         done = true;
